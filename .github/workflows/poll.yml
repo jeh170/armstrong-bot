@@ -12,34 +12,34 @@ jobs:
       - name: Post Poll to Discord
         env:
           WEBHOOK_URL: ${{secrets.DISCORD_WEBHOOK}}
-          run: |
-            curl -H "Content-Type: application/json" \
-              -x POST \
-              -d '{
-                "content" : "",
-                "poll" : {
-                  "question" : {
-                    "test" : "Have you made Major Armstrong proud today?",
-                  }
-                  "answers" : [
-                    {
-                      "poll_media" : {
-                        "text": "Yes"
-                      }
-                    },
-                    {
-                      "poll_media" : {
-                        "text": "Rest day"
-                      }
-                    },
-                    {
-                      "poll_media" : {
-                        "text": "Failure"
-                      }
+        run: |
+          curl -H "Content-Type: application/json" \
+            -x POST \
+            -d '{
+              "content" : "",
+              "poll" : {
+                "question" : {
+                  "test" : "Have you made Major Armstrong proud today?",
+                }
+                "answers" : [
+                  {
+                    "poll_media" : {
+                      "text": "Yes"
                     }
-                  ]
-                  "duration" : 16,
-                  "allow_multiselect" : false
-                }  
-              }' \
-              "$WEBHOOK_URL"
+                  },
+                  {
+                    "poll_media" : {
+                      "text": "Rest day"
+                    }
+                  },
+                  {
+                    "poll_media" : {
+                      "text": "Failure"
+                    }
+                  }
+                ]
+                "duration" : 16,
+                "allow_multiselect" : false
+              }  
+            }' \
+            "$WEBHOOK_URL"
