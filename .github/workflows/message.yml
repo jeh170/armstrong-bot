@@ -1,0 +1,26 @@
+name: Send Daily Poll
+
+on:
+  workflow_dispatch:
+    inputs: 
+      text: 
+        description: 'Message to send'
+        required: true
+        type: string
+
+
+jobs: 
+  send-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post Poll to Discord
+        env:
+          WEBHOOK_URL: ${{secrets.DISCORD_WEBHOOK}}
+          MESSAGE_TEXT: ${{inputs.text}}
+        run: |
+          curl -H "Content-Type: application/json" \
+            -X POST \
+            -d '{
+              "content" : "$MESSAGE_TEXT"
+            }' \
+            "$WEBHOOK_URL"
