@@ -16,11 +16,10 @@ jobs:
           curl -H "Content-Type: application/json" \
             -X POST \
             -d '{
-              "content" : "",
               "poll" : {
                 "question" : {
-                  "test" : "Have you made Major Armstrong proud today?",
-                }
+                  "text" : "Have you made Major Armstrong proud today?"
+                },
                 "answers" : [
                   {
                     "poll_media" : {
