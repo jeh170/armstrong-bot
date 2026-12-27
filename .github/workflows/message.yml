@@ -7,6 +7,10 @@ on:
         description: 'Message to send'
         required: true
         type: string
+      meme: 
+        description: 'gif or image url'
+        required: false
+        type: string
 
 
 jobs: 
@@ -17,8 +21,19 @@ jobs:
         env:
           WEBHOOK_URL: ${{secrets.DISCORD_WEBHOOK}}
           MESSAGE_TEXT: ${{inputs.text}}
+          MEDIA_URL: ${{inputs.meme}}
         run: |
-          PAYLOAD=$(jq -n --arg msg "$MESSAGE_TEXT" '{content: $msg}')
+          PAYLOAD=$(jq -n \
+            --arg msg "$MESSAGE_TEXT" \
+            --arg img "$MEDIA_URL" \
+            '{
+              content: $msg,
+              embeds: [
+                {
+                  image: { url: $img }
+                }
+              ]
+            }')
           curl -H "Content-Type: application/json" \
             -X POST \
             -d "$PAYLOAD" \
