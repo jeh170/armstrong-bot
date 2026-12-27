@@ -1,4 +1,4 @@
-name: Send Daily Poll
+name: Send Message
 
 on:
   workflow_dispatch:
