@@ -26,14 +26,14 @@ jobs:
             --arg msg "$MESSAGE_TEXT" \
             --arg img "$MEDIA_URL" \
             '{
-              "content": "$msg",
-              "embeds": [
+              content: $msg,
+              embeds: [
                 {
-                  "image": { url: "$img" }
+                  image: { url: $img }
                 }
               ]
             }')
           curl -H "Content-Type: application/json" \
             -X POST \
-            -d '$PAYLOAD' \
+            -d "$PAYLOAD" \
             "$WEBHOOK_URL"
