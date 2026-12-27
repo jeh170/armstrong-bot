@@ -18,9 +18,8 @@ jobs:
           WEBHOOK_URL: ${{secrets.DISCORD_WEBHOOK}}
           MESSAGE_TEXT: ${{inputs.text}}
         run: |
+          PAYLOAD=$(jq -n --arg msg "$MESSAGE_TEXT" '{content: $msg}')
           curl -H "Content-Type: application/json" \
             -X POST \
-            -d '{
-              "content" : "$MESSAGE_TEXT"
-            }' \
+            -d "$PAYLOAD" \
             "$WEBHOOK_URL"
