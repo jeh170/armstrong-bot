@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Post Poll to Discord
         env:
-          WEBHOOK_URL: &{{secrets.DISCORD_WEBHOOK}}
+          WEBHOOK_URL: ${{secrets.DISCORD_WEBHOOK}}
           run: |
             curl -H "Content-Type: application/json" \
               -x POST \
