@@ -2,7 +2,7 @@ name: Send Daily Poll
 
 on:
   schedule:
-    - cron: '9 14 * * *'
+    - cron: '9 8 * * *'
   workflow_dispatch:
 
 jobs: 
